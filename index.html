@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เรียนภาษาฮีบรู</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #E11D48;
+            --primary-hover: #BE123C;
+            --secondary: #64748B;
+            --background: #FFFBFC;
+            --surface: #FFFFFF;
+            --surface-alt: #FDF2F4;
+            --text-primary: #1C1917;
+            --text-secondary: #78716C;
+            --text-muted: #A8A29E;
+            --accent: #DB2777;
+            --success: #22C55E;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --border: #FECDD3;
+            --border-hover: #FDA4AF;
+            
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.08);
+            
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --radius-xl: 20px;
+            
+            --transition: 180ms ease;
+        }
+
+        body.dark {
+            --primary: #F43F5E;
+            --primary-hover: #FB7185;
+            --secondary: #94A3B8;
+            --background: #18181B;
+            --surface: #27272A;
+            --surface-alt: #3F3F46;
+            --text-primary: #FAFAFA;
+            --text-secondary: #A1A1AA;
+            --text-muted: #71717A;
+            --accent: #F472B6;
+            --border: #3F3F46;
+            --border-hover: #52525B;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'IBM Plex Sans Thai', 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        .container {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Header */
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 0.875rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+        }
+
+        .logo-icon {
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .logo-main {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.375rem;
+        }
+
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            color: var(--text-secondary);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-btn:hover {
+            background: var(--surface-alt);
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            gap: 0.375rem;
+            margin: 1rem 0;
+            padding: 0.375rem;
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+        }
+
+        nav button {
+            flex: 1;
+            padding: 0.625rem 0.375rem;
+            background: transparent;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: 'IBM Plex Sans Thai', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        nav button .nav-icon {
+            font-size: 1.15rem;
+        }
+
+        nav button:hover:not(.active) {
+            background: var(--surface-alt);
+            color: var(--text-primary);
+        }
+
+        nav button.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Views */
+        .view {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card Info */
+        .card-info {
+            background: var(--surface);
+            padding: 0.875rem 1rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 0.875rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border);
+        }
+
+        .card-counter {
+            display: flex;
+            align-items: baseline;
+            gap: 0.25rem;
+        }
+
+        .counter-current {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .counter-total {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .card-category {
+            padding: 0.375rem 0.75rem;
+            background: var(--surface-alt);
+            color: var(--text-secondary);
+            border-radius: var(--radius-xl);
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 1.25rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--surface-alt);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.35s ease;
+            border-radius: var(--radius-xl);
+        }
+
+        /* Flashcard */
+        .flashcard-container {
+            perspective: 1200px;
+            margin: 0.875rem 0;
+            min-height: 380px;
+        }
+
+        .flashcard {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1.25rem;
+            border: 1px solid var(--border);
+            transition: box-shadow var(--transition), border-color var(--transition);
+        }
+
+        .flashcard:hover .card-face {
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border-hover);
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Hebrew Word */
+        .hebrew-word {
+            font-family: 'Noto Sans Hebrew', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            direction: rtl;
+            text-align: center;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .tap-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 0.75rem;
+            background: var(--surface-alt);
+            border-radius: var(--radius-xl);
+            font-weight: 500;
+        }
+
+        /* Back Card Content */
+        .transliteration {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.35rem;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .thai-pronunciation {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 600;
+            padding: 0.625rem 1.25rem;
+            background: var(--surface-alt);
+            border-radius: var(--radius-lg);
+        }
+
+        .meanings {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+        }
+
+        .thai-meaning {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .english-meaning {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        /* Card Controls */
+        .card-controls {
+            display: flex;
+            gap: 0.625rem;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.75rem 1.25rem;
+            background: var(--surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-family: 'IBM Plex Sans Thai', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .btn:hover {
+            border-color: var(--border-hover);
+            background: var(--surface-alt);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        /* SRS Controls */
+        .srs-controls {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .srs-btn {
+            padding: 0.875rem 0.375rem;
+            border: 2px solid;
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            font-family: 'IBM Plex Sans Thai', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .srs-btn .emoji {
+            font-size: 1.35rem;
+        }
+
+        .srs-btn.again { border-color: var(--error); color: var(--error); }
+        .srs-btn.hard { border-color: var(--warning); color: var(--warning); }
+        .srs-btn.good { border-color: var(--success); color: var(--success); }
+        .srs-btn.easy { border-color: var(--primary); color: var(--primary); }
+
+        .srs-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .srs-btn:hover.again { background: var(--error); color: white; }
+        .srs-btn:hover.hard { background: var(--warning); color: white; }
+        .srs-btn:hover.good { background: var(--success); color: white; }
+        .srs-btn:hover.easy { background: var(--primary); color: white; }
+
+        /* Quiz View */
+        .quiz-header {
+            background: var(--surface);
+            padding: 1.25rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .quiz-header h2 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .quiz-type-card {
+            padding: 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition);
+            text-align: center;
+            margin-bottom: 0.875rem;
+        }
+
+        .quiz-type-card:hover {
+            border-color: var(--primary);
+            background: var(--surface-alt);
+        }
+
+        .quiz-type-card .icon {
+            font-size: 2.25rem;
+            margin-bottom: 0.625rem;
+            display: inline-block;
+        }
+
+        .quiz-type-card .title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .quiz-type-card .desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .quiz-question {
+            background: var(--surface);
+            padding: 1.75rem;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 1rem;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 0.625rem;
+        }
+
+        .quiz-option {
+            padding: 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-family: 'IBM Plex Sans Thai', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            text-align: left;
+        }
+
+        .quiz-option:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: var(--surface-alt);
+        }
+
+        .quiz-option.correct {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .quiz-option.wrong {
+            background: var(--error);
+            color: white;
+            border-color: var(--error);
+        }
+
+        /* Vocabulary List */
+        .vocab-controls {
+            display: flex;
+            gap: 0.625rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box, .filter-select {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-family: 'IBM Plex Sans Thai', sans-serif;
+            font-size: 0.9rem;
+            background: var(--surface);
+            color: var(--text-primary);
+            transition: all var(--transition);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .filter-select {
+            min-width: 130px;
+            cursor: pointer;
+        }
+
+        .search-box:focus, .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .vocab-count {
+            margin-bottom: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .vocab-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.625rem;
+        }
+
+        .vocab-item {
+            background: var(--surface);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 0.875rem;
+            align-items: center;
+            transition: all var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .vocab-item:hover {
+            border-color: var(--border-hover);
+            background: var(--surface-alt);
+        }
+
+        .vocab-hebrew {
+            font-family: 'Noto Sans Hebrew', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            direction: rtl;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .vocab-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.125rem;
+        }
+
+        .vocab-transliteration {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .vocab-meaning {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .vocab-english {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        /* Stats View */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.875rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            padding: 1.25rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .stat-icon {
+            font-size: 1.75rem;
+            margin-bottom: 0.375rem;
+            display: inline-block;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.125rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Settings */
+        .settings-section {
+            background: var(--surface);
+            padding: 1.25rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 0.875rem;
+            border: 1px solid var(--border);
+        }
+
+        .settings-section h3 {
+            margin-bottom: 0.875rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.875rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .setting-label {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 2.5rem 1.25rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.875rem;
+            opacity: 0.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .header-content {
+                padding: 0.625rem 0.875rem;
+            }
+
+            .logo-main {
+                font-size: 0.95rem;
+            }
+
+            nav button {
+                padding: 0.5rem 0.25rem;
+                font-size: 0.7rem;
+            }
+
+            nav button .nav-icon {
+                font-size: 1rem;
+            }
+
+            .flashcard {
+                height: 340px;
+            }
+
+            .hebrew-word {
+                font-size: 3.25rem;
+            }
+
+            .thai-meaning {
+                font-size: 1.35rem;
+            }
+
+            .srs-controls {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+              
+                <div class="logo-text">
+                    <div class="logo-main">เรียนภาษาฮีบรู</div>
+                    <div class="logo-sub">แฟลชการ์ด 200 คำ</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="themeToggle" title="เปลี่ยนธีม">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav>
+            <button class="active" data-view="flashcard">
+                <span class="nav-icon">📇</span>
+                <span>บัตรคำ</span>
+            </button>
+            <button data-view="quiz">
+                <span class="nav-icon">🎯</span>
+                <span>ทดสอบ</span>
+            </button>
+            <button data-view="vocab">
+                <span class="nav-icon">📚</span>
+                <span>คำศัพท์</span>
+            </button>
+            <button data-view="stats">
+                <span class="nav-icon">📊</span>
+                <span>สถิติ</span>
+            </button>
+        </nav>
+
+        <!-- Flashcard View -->
+        <div id="flashcard" class="view active">
+            <div class="card-info">
+                <div class="card-counter">
+                    <span class="counter-current" id="currentNum">1</span>
+                    <span class="counter-total">/ <span id="totalNum">100</span></span>
+                </div>
+                <span class="card-category" id="categoryBadge">พื้นฐาน</span>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 1%;"></div>
+                </div>
+            </div>
+
+            <div class="flashcard-container">
+                <div class="flashcard" id="flashcardElement">
+                    <div class="card-face card-front">
+                        <div class="hebrew-word" id="hebrewWord">שָׁלוֹם</div>
+                        <div class="tap-hint">👆 แตะเพื่อพลิก</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <div class="transliteration" id="transliteration">shalom</div>
+                        <div class="thai-pronunciation" id="thaiPronunciation">ชา-โลม</div>
+                        <div class="meanings">
+                            <div class="thai-meaning" id="thaiMeaning">สวัสดี / สันติภาพ</div>
+                            <div class="english-meaning" id="englishMeaning">hello / peace</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-controls">
+                <button class="btn" id="prevCard">← ก่อนหน้า</button>
+                <button class="btn" id="shuffleCards">🔀 สุ่ม</button>
+                <button class="btn" id="nextCard">ถัดไป →</button>
+            </div>
+
+           
+        </div>
+
+        <!-- Quiz View -->
+        <div id="quiz" class="view">
+            <div id="quizStart">
+                <div class="quiz-header">
+                    <h2>🎯 เลือกประเภทแบบทดสอบ</h2>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem;">ทดสอบความรู้คำศัพท์ 10 ข้อ</p>
+                </div>
+                <div class="quiz-type-card" id="startMeaningQuiz">
+                    <span class="icon">🇹🇭</span>
+                    <div class="title">ทายความหมาย</div>
+                    <div class="desc">ดูคำฮีบรู → เลือกความหมายไทย</div>
+                </div>
+                <div class="quiz-type-card" id="startReadingQuiz">
+                    <span class="icon">📖</span>
+                    <div class="title">ทดสอบการอ่าน</div>
+                    <div class="desc">ดูคำอ่าน → เลือกความหมาย</div>
+                </div>
+            </div>
+
+            <div id="quizGame" style="display: none;">
+                <div class="quiz-header">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.625rem;">
+                        <span id="quizProgressText" style="font-weight: 600;">ข้อ 1 / 10</span>
+                        <span id="quizScore" style="font-weight: 600; color: var(--primary);">คะแนน: 0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quizProgressFill" style="width: 10%;"></div>
+                    </div>
+                </div>
+                <div class="quiz-question" id="quizQuestionContent"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+            </div>
+
+            <div id="quizResults" style="display: none;">
+                <div class="quiz-header" style="text-align: center; padding: 1.75rem;">
+                    <h2 style="margin-bottom: 0.875rem;">ผลการทดสอบ</h2>
+                    <div class="stat-value" id="finalScore" style="font-size: 2.5rem;">0/10</div>
+                    <p id="quizFeedback" style="font-size: 1rem; color: var(--text-secondary); margin: 0.875rem 0;"></p>
+                    <div style="display: flex; gap: 0.625rem; justify-content: center; margin-top: 1.25rem;">
+                        <button class="btn btn-primary" id="retryQuiz">ทดสอบอีกครั้ง</button>
+                        <button class="btn" id="backToQuizMenu">กลับเมนู</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vocabulary View -->
+        <div id="vocab" class="view">
+            <div class="vocab-controls">
+                <input type="text" class="search-box" id="vocabSearch" placeholder="🔍 ค้นหา...">
+                <select class="filter-select" id="categoryFilter">
+                    <option value="">ทุกหมวดหมู่</option>
+                </select>
+            </div>
+            <div class="vocab-count" id="vocabCount"></div>
+            <div class="vocab-list" id="vocabList"></div>
+            <div id="vocabEmpty" class="empty-state" style="display: none;">
+                <div class="empty-state-icon">🔍</div>
+                <p>ไม่พบคำศัพท์</p>
+            </div>
+        </div>
+
+        <!-- Stats View -->
+        <div id="stats" class="view">
+            <div class="stats-grid" id="statsGrid"></div>
+            <div class="settings-section">
+                <h3>⚙️ การตั้งค่า</h3>
+                <div class="setting-item">
+                    <span class="setting-label">รีเซ็ตความคืบหน้า</span>
+                    <button class="btn" id="resetAll" style="padding: 0.5rem 0.875rem; font-size: 0.8rem;">รีเซ็ต</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // VOCABULARY DATA - 100 WORDS
+        // ==========================================
+        const allWords = [
+          { id: 1, he: "שָׁלוֹם", en: "shalom", th_p: "ชา-โลม", th: "สวัสดี / สันติภาพ", en_m: "hello / peace", cat: "พื้นฐาน" },
+            { id: 2, he: "תּוֹדָה", en: "toda", th_p: "โท-ดา", th: "ขอบคุณ", en_m: "thank you", cat: "พื้นฐาน" },
+            { id: 3, he: "בְּבַקָּשָׁה", en: "bevakasha", th_p: "เบ-วา-กา-ชา", th: "กรุณา / เชิญ", en_m: "please / you're welcome", cat: "พื้นฐาน" },
+            { id: 4, he: "כֵּן", en: "ken", th_p: "เคน", th: "ใช่", en_m: "yes", cat: "พื้นฐาน" },
+            { id: 5, he: "לֹא", en: "lo", th_p: "โล", th: "ไม่", en_m: "no", cat: "พื้นฐาน" },
+            { id: 6, he: "סְלִיחָה", en: "slicha", th_p: "สลี-คา", th: "ขอโทษ / ขอประทานโทษ", en_m: "sorry / excuse me", cat: "พื้นฐาน" },
+            { id: 7, he: "בֹּקֶר טוֹב", en: "boker tov", th_p: "โบ-เกร์ โทฟ", th: "สวัสดีตอนเช้า", en_m: "good morning", cat: "พื้นฐาน" },
+            { id: 8, he: "עֶרֶב טוֹב", en: "erev tov", th_p: "เอ-เรฟ โทฟ", th: "สวัสดีตอนเย็น", en_m: "good evening", cat: "พื้นฐาน" },
+            { id: 9, he: "לַיְלָה טוֹב", en: "layla tov", th_p: "ไล-ลา โทฟ", th: "ราตรีสวัสดิ์", en_m: "good night", cat: "พื้นฐาน" },
+            { id: 10, he: "לְהִתְרָאוֹת", en: "lehitra'ot", th_p: "เล-ฮิต-รา-โอต", th: "แล้วพบกัน", en_m: "goodbye / see you", cat: "พื้นฐาน" },
+            { id: 11, he: "מַה שְׁלוֹמְךָ", en: "ma shlomcha", th_p: "มา ชลม-คา", th: "สบายดีไหม (ถามผู้ชาย)", en_m: "how are you (to male)", cat: "พื้นฐาน" },
+            { id: 12, he: "מַה שְׁלוֹמֵךְ", en: "ma shlomech", th_p: "มา ชลม-เมค", th: "สบายดีไหม (ถามผู้หญิง)", en_m: "how are you (to female)", cat: "พื้นฐาน" },
+            { id: 13, he: "טוֹב", en: "tov", th_p: "โทฟ", th: "ดี", en_m: "good", cat: "พื้นฐาน" },
+            { id: 14, he: "רַע", en: "ra", th_p: "รา", th: "ไม่ดี / เลว", en_m: "bad", cat: "พื้นฐาน" },
+            { id: 15, he: "יָפֶה", en: "yafe", th_p: "ยา-เฟ", th: "สวย / หล่อ", en_m: "beautiful / handsome", cat: "พื้นฐาน" },
+            { id: 16, he: "מְאוֹד", en: "me'od", th_p: "เม-โอด", th: "มาก", en_m: "very", cat: "พื้นฐาน" },
+            { id: 17, he: "קְצָת", en: "ktzat", th_p: "กทซัต", th: "นิดหน่อย", en_m: "a little", cat: "พื้นฐาน" },
+            { id: 18, he: "בְּסֵדֶר", en: "beseder", th_p: "เบ-เซ-เดร์", th: "โอเค / ตกลง", en_m: "okay / alright", cat: "พื้นฐาน" },
+            { id: 19, he: "נָעִים מְאוֹד", en: "na'im me'od", th_p: "นา-อิม เม-โอด", th: "ยินดีที่ได้รู้จัก", en_m: "nice to meet you", cat: "พื้นฐาน" },
+            { id: 20, he: "מַזָּל טוֹב", en: "mazal tov", th_p: "มา-ซัล โทฟ", th: "ขอแสดงความยินดี", en_m: "congratulations", cat: "พื้นฐาน" },
+            
+            // ครอบครัว (Family) - 20 คำ
+            { id: 21, he: "אַבָּא", en: "abba", th_p: "อับ-บา", th: "พ่อ", en_m: "father / dad", cat: "ครอบครัว" },
+            { id: 22, he: "אִמָּא", en: "ima", th_p: "อี-มา", th: "แม่", en_m: "mother / mom", cat: "ครอบครัว" },
+            { id: 23, he: "אָח", en: "ach", th_p: "อาค", th: "พี่/น้องชาย", en_m: "brother", cat: "ครอบครัว" },
+            { id: 24, he: "אָחוֹת", en: "achot", th_p: "อา-โคต", th: "พี่/น้องสาว", en_m: "sister", cat: "ครอบครัว" },
+            { id: 25, he: "סַבָּא", en: "saba", th_p: "ซา-บา", th: "ปู่ / ตา", en_m: "grandfather", cat: "ครอบครัว" },
+            { id: 26, he: "סָבְתָא", en: "savta", th_p: "ซาฟ-ตา", th: "ย่า / ยาย", en_m: "grandmother", cat: "ครอบครัว" },
+            { id: 27, he: "בֵּן", en: "ben", th_p: "เบน", th: "ลูกชาย", en_m: "son", cat: "ครอบครัว" },
+            { id: 28, he: "בַּת", en: "bat", th_p: "บัต", th: "ลูกสาว", en_m: "daughter", cat: "ครอบครัว" },
+            { id: 29, he: "מִשְׁפָּחָה", en: "mishpacha", th_p: "มิช-ปา-คา", th: "ครอบครัว", en_m: "family", cat: "ครอบครัว" },
+            { id: 30, he: "יֶלֶד", en: "yeled", th_p: "เย-เลด", th: "เด็กผู้ชาย", en_m: "boy / child (m)", cat: "ครอบครัว" },
+            { id: 31, he: "יַלְדָּה", en: "yalda", th_p: "ยัล-ดา", th: "เด็กผู้หญิง", en_m: "girl / child (f)", cat: "ครอบครัว" },
+            { id: 32, he: "בַּעַל", en: "ba'al", th_p: "บา-อัล", th: "สามี", en_m: "husband", cat: "ครอบครัว" },
+            { id: 33, he: "אִשָּׁה", en: "isha", th_p: "อี-ชา", th: "ภรรยา / ผู้หญิง", en_m: "wife / woman", cat: "ครอบครัว" },
+            { id: 34, he: "אִישׁ", en: "ish", th_p: "อีช", th: "ผู้ชาย / คน", en_m: "man / person", cat: "ครอบครัว" },
+            { id: 35, he: "חָבֵר", en: "chaver", th_p: "คา-แวร์", th: "เพื่อน (ชาย)", en_m: "friend (m)", cat: "ครอบครัว" },
+            { id: 36, he: "חֲבֵרָה", en: "chavera", th_p: "คา-เว-รา", th: "เพื่อน (หญิง)", en_m: "friend (f)", cat: "ครอบครัว" },
+            { id: 37, he: "דּוֹד", en: "dod", th_p: "โดด", th: "ลุง", en_m: "uncle", cat: "ครอบครัว" },
+            { id: 38, he: "דּוֹדָה", en: "doda", th_p: "โด-ดา", th: "ป้า", en_m: "aunt", cat: "ครอบครัว" },
+            { id: 39, he: "בֶּן דּוֹד", en: "ben dod", th_p: "เบน โดด", th: "ลูกพี่ลูกน้อง (ชาย)", en_m: "cousin (m)", cat: "ครอบครัว" },
+            { id: 40, he: "בַּת דּוֹדָה", en: "bat doda", th_p: "บัต โด-ดา", th: "ลูกพี่ลูกน้อง (หญิง)", en_m: "cousin (f)", cat: "ครอบครัว" },
+            
+            // อาหารและเครื่องดื่ม (Food & Drinks) - 25 คำ
+            { id: 41, he: "לֶחֶם", en: "lechem", th_p: "เล-เคม", th: "ขนมปัง", en_m: "bread", cat: "อาหาร" },
+            { id: 42, he: "מַיִם", en: "mayim", th_p: "มา-ยิม", th: "น้ำ", en_m: "water", cat: "อาหาร" },
+            { id: 43, he: "חָלָב", en: "chalav", th_p: "คา-ลาฟ", th: "นม", en_m: "milk", cat: "อาหาร" },
+            { id: 44, he: "קָפֶה", en: "kafe", th_p: "กา-เฟ", th: "กาแฟ", en_m: "coffee", cat: "อาหาร" },
+            { id: 45, he: "תֵּה", en: "te", th_p: "เต", th: "ชา", en_m: "tea", cat: "อาหาร" },
+            { id: 46, he: "בָּשָׂר", en: "basar", th_p: "บา-ซาร์", th: "เนื้อ", en_m: "meat", cat: "อาหาร" },
+            { id: 47, he: "דָּג", en: "dag", th_p: "ดาก", th: "ปลา", en_m: "fish", cat: "อาหาร" },
+            { id: 48, he: "עוֹף", en: "of", th_p: "โอฟ", th: "ไก่", en_m: "chicken", cat: "อาหาร" },
+            { id: 49, he: "פְּרִי", en: "pri", th_p: "ปรี", th: "ผลไม้", en_m: "fruit", cat: "อาหาร" },
+            { id: 50, he: "יֶרֶק", en: "yerek", th_p: "เย-เร็ก", th: "ผัก", en_m: "vegetable", cat: "อาหาร" },
+            { id: 51, he: "בֵּיצָה", en: "beitza", th_p: "เบ-ตซา", th: "ไข่", en_m: "egg", cat: "อาหาร" },
+            { id: 52, he: "אֹכֶל", en: "ochel", th_p: "โอ-เคล", th: "อาหาร", en_m: "food", cat: "อาหาร" },
+            { id: 53, he: "יַיִן", en: "yayin", th_p: "ยา-ยิน", th: "ไวน์", en_m: "wine", cat: "อาหาร" },
+            { id: 54, he: "מֶלַח", en: "melach", th_p: "เม-ลัค", th: "เกลือ", en_m: "salt", cat: "อาหาร" },
+            { id: 55, he: "סֻכָּר", en: "sukar", th_p: "ซู-การ์", th: "น้ำตาล", en_m: "sugar", cat: "อาหาร" },
+            { id: 56, he: "תַּפּוּחַ", en: "tapuach", th_p: "ตา-ปู-อัค", th: "แอปเปิ้ล", en_m: "apple", cat: "อาหาร" },
+            { id: 57, he: "בָּנָנָה", en: "banana", th_p: "บา-นา-นา", th: "กล้วย", en_m: "banana", cat: "อาหาร" },
+            { id: 58, he: "תַּפּוּז", en: "tapuz", th_p: "ตา-ปุซ", th: "ส้ม", en_m: "orange", cat: "อาหาร" },
+            { id: 59, he: "עוּגָה", en: "uga", th_p: "อู-กา", th: "เค้ก", en_m: "cake", cat: "อาหาร" },
+            { id: 60, he: "גְּלִידָה", en: "glida", th_p: "กลี-ดา", th: "ไอศกรีม", en_m: "ice cream", cat: "อาหาร" },
+            { id: 61, he: "אֹרֶז", en: "orez", th_p: "โอ-เรซ", th: "ข้าว", en_m: "rice", cat: "อาหาร" },
+            { id: 62, he: "סָלָט", en: "salat", th_p: "ซา-ลาต", th: "สลัด", en_m: "salad", cat: "อาหาร" },
+            { id: 63, he: "מָרָק", en: "marak", th_p: "มา-ราก", th: "ซุป", en_m: "soup", cat: "อาหาร" },
+            { id: 64, he: "גְּבִינָה", en: "gvina", th_p: "กวี-นา", th: "ชีส", en_m: "cheese", cat: "อาหาร" },
+            { id: 65, he: "פִּיתָה", en: "pita", th_p: "ปี-ตา", th: "ขนมปังพิตา", en_m: "pita bread", cat: "อาหาร" },
+            
+            // คำกริยา (Verbs) - 25 คำ
+            { id: 66, he: "לֶאֱכוֹל", en: "le'echol", th_p: "เล-เอ-โคล", th: "กิน", en_m: "to eat", cat: "คำกริยา" },
+            { id: 67, he: "לִשְׁתּוֹת", en: "lishtot", th_p: "ลิช-โตต", th: "ดื่ม", en_m: "to drink", cat: "คำกริยา" },
+            { id: 68, he: "לָלֶכֶת", en: "lalechet", th_p: "ลา-เล-เคต", th: "เดิน / ไป", en_m: "to walk / to go", cat: "คำกริยา" },
+            { id: 69, he: "לָבוֹא", en: "lavo", th_p: "ลา-โว", th: "มา", en_m: "to come", cat: "คำกริยา" },
+            { id: 70, he: "לְדַבֵּר", en: "ledaber", th_p: "เล-ดา-แบร์", th: "พูด", en_m: "to speak", cat: "คำกริยา" },
+            { id: 71, he: "לִשְׁמוֹעַ", en: "lishmo'a", th_p: "ลิช-โม-อา", th: "ฟัง / ได้ยิน", en_m: "to hear / to listen", cat: "คำกริยา" },
+            { id: 72, he: "לִרְאוֹת", en: "lir'ot", th_p: "ลีร์-โอต", th: "เห็น / ดู", en_m: "to see", cat: "คำกริยา" },
+            { id: 73, he: "לִקְרוֹא", en: "likro", th_p: "ลิก-โร", th: "อ่าน / เรียก", en_m: "to read / to call", cat: "คำกริยา" },
+            { id: 74, he: "לִכְתּוֹב", en: "lichtov", th_p: "ลิค-โตฟ", th: "เขียน", en_m: "to write", cat: "คำกริยา" },
+            { id: 75, he: "לִישׁוֹן", en: "lishon", th_p: "ลี-ชอน", th: "นอน", en_m: "to sleep", cat: "คำกริยา" },
+            { id: 76, he: "לַעֲבוֹד", en: "la'avod", th_p: "ลา-อา-โวด", th: "ทำงาน", en_m: "to work", cat: "คำกริยา" },
+            { id: 77, he: "לִלְמוֹד", en: "lilmod", th_p: "ลิล-โมด", th: "เรียน", en_m: "to learn / to study", cat: "คำกริยา" },
+            { id: 78, he: "לָגוּר", en: "lagur", th_p: "ลา-กูร์", th: "อาศัยอยู่", en_m: "to live / to reside", cat: "คำกริยา" },
+            { id: 79, he: "לֶאֱהוֹב", en: "le'ehov", th_p: "เล-เอ-โฮฟ", th: "รัก", en_m: "to love", cat: "คำกริยา" },
+            { id: 80, he: "לָדַעַת", en: "lada'at", th_p: "ลา-ดา-อัต", th: "รู้", en_m: "to know", cat: "คำกริยา" },
+            { id: 81, he: "לָרוּץ", en: "larutz", th_p: "ลา-รุตซ์", th: "วิ่ง", en_m: "to run", cat: "คำกริยา" },
+            { id: 82, he: "לָשִׁיר", en: "lashir", th_p: "ลา-ชีร์", th: "ร้องเพลง", en_m: "to sing", cat: "คำกริยา" },
+            { id: 83, he: "לִרְקוֹד", en: "lirkod", th_p: "ลีร์-โกด", th: "เต้นรำ", en_m: "to dance", cat: "คำกริยา" },
+            { id: 84, he: "לְבַשֵּׁל", en: "levashel", th_p: "เล-วา-เชล", th: "ทำอาหาร", en_m: "to cook", cat: "คำกริยา" },
+            { id: 85, he: "לִקְנוֹת", en: "liknot", th_p: "ลิก-โนต", th: "ซื้อ", en_m: "to buy", cat: "คำกริยา" },
+            { id: 86, he: "לִמְכּוֹר", en: "limkor", th_p: "ลิม-โกร์", th: "ขาย", en_m: "to sell", cat: "คำกริยา" },
+            { id: 87, he: "לָתֵת", en: "latet", th_p: "ลา-เตต", th: "ให้", en_m: "to give", cat: "คำกริยา" },
+            { id: 88, he: "לָקַחַת", en: "lakachat", th_p: "ลา-กา-คัต", th: "เอา / รับ", en_m: "to take", cat: "คำกริยา" },
+            { id: 89, he: "לְחַכּוֹת", en: "lechakot", th_p: "เล-คา-โกต", th: "รอ", en_m: "to wait", cat: "คำกริยา" },
+            { id: 90, he: "לַעֲזוֹר", en: "la'azor", th_p: "ลา-อา-ซอร์", th: "ช่วยเหลือ", en_m: "to help", cat: "คำกริยา" },
+            
+            // เวลา (Time) - 15 คำ
+            { id: 91, he: "יוֹם", en: "yom", th_p: "โยม", th: "วัน", en_m: "day", cat: "เวลา" },
+            { id: 92, he: "שָׁבוּעַ", en: "shavua", th_p: "ชา-วู-อา", th: "สัปดาห์", en_m: "week", cat: "เวลา" },
+            { id: 93, he: "חוֹדֶשׁ", en: "chodesh", th_p: "โค-เดช", th: "เดือน", en_m: "month", cat: "เวลา" },
+            { id: 94, he: "שָׁנָה", en: "shana", th_p: "ชา-นา", th: "ปี", en_m: "year", cat: "เวลา" },
+            { id: 95, he: "הַיּוֹם", en: "hayom", th_p: "ฮา-โยม", th: "วันนี้", en_m: "today", cat: "เวลา" },
+            { id: 96, he: "אֶתְמוֹל", en: "etmol", th_p: "เอต-โมล", th: "เมื่อวาน", en_m: "yesterday", cat: "เวลา" },
+            { id: 97, he: "מָחָר", en: "machar", th_p: "มา-คาร์", th: "พรุ่งนี้", en_m: "tomorrow", cat: "เวลา" },
+            { id: 98, he: "שָׁעָה", en: "sha'a", th_p: "ชา-อา", th: "ชั่วโมง", en_m: "hour", cat: "เวลา" },
+            { id: 99, he: "דַּקָּה", en: "daka", th_p: "ดา-กา", th: "นาที", en_m: "minute", cat: "เวลา" },
+            { id: 100, he: "עַכְשָׁו", en: "achshav", th_p: "อัค-ชาฟ", th: "ตอนนี้", en_m: "now", cat: "เวลา" },
+            { id: 101, he: "בֹּקֶר", en: "boker", th_p: "โบ-เกร์", th: "เช้า", en_m: "morning", cat: "เวลา" },
+            { id: 102, he: "צָהֳרַיִם", en: "tsohorayim", th_p: "โซ-โฮ-รา-ยิม", th: "เที่ยง", en_m: "noon", cat: "เวลา" },
+            { id: 103, he: "עֶרֶב", en: "erev", th_p: "เอ-เรฟ", th: "เย็น", en_m: "evening", cat: "เวลา" },
+            { id: 104, he: "לַיְלָה", en: "layla", th_p: "ไล-ลา", th: "กลางคืน", en_m: "night", cat: "เวลา" },
+            { id: 105, he: "רֶגַע", en: "rega", th_p: "เร-กา", th: "ครู่หนึ่ง / เดี๋ยว", en_m: "moment / just a sec", cat: "เวลา" },
+            
+            // ตัวเลข (Numbers) - 15 คำ
+            { id: 106, he: "אֶחָד", en: "echad", th_p: "เอ-คาด", th: "หนึ่ง (ชาย)", en_m: "one (m)", cat: "ตัวเลข" },
+            { id: 107, he: "אַחַת", en: "achat", th_p: "อา-คัต", th: "หนึ่ง (หญิง)", en_m: "one (f)", cat: "ตัวเลข" },
+            { id: 108, he: "שְׁנַיִם", en: "shnayim", th_p: "ชนา-ยิม", th: "สอง (ชาย)", en_m: "two (m)", cat: "ตัวเลข" },
+            { id: 109, he: "שְׁתַּיִם", en: "shtayim", th_p: "ชตา-ยิม", th: "สอง (หญิง)", en_m: "two (f)", cat: "ตัวเลข" },
+            { id: 110, he: "שָׁלוֹשׁ", en: "shalosh", th_p: "ชา-โลช", th: "สาม", en_m: "three", cat: "ตัวเลข" },
+            { id: 111, he: "אַרְבַּע", en: "arba", th_p: "อาร์-บา", th: "สี่", en_m: "four", cat: "ตัวเลข" },
+            { id: 112, he: "חָמֵשׁ", en: "chamesh", th_p: "คา-เมช", th: "ห้า", en_m: "five", cat: "ตัวเลข" },
+            { id: 113, he: "שֵׁשׁ", en: "shesh", th_p: "เชช", th: "หก", en_m: "six", cat: "ตัวเลข" },
+            { id: 114, he: "שֶׁבַע", en: "sheva", th_p: "เช-วา", th: "เจ็ด", en_m: "seven", cat: "ตัวเลข" },
+            { id: 115, he: "שְׁמוֹנֶה", en: "shmone", th_p: "ชโม-เน", th: "แปด", en_m: "eight", cat: "ตัวเลข" },
+            { id: 116, he: "תֵּשַׁע", en: "tesha", th_p: "เต-ชา", th: "เก้า", en_m: "nine", cat: "ตัวเลข" },
+            { id: 117, he: "עֶשֶׂר", en: "eser", th_p: "เอ-เซร์", th: "สิบ", en_m: "ten", cat: "ตัวเลข" },
+            { id: 118, he: "מֵאָה", en: "me'a", th_p: "เม-อา", th: "ร้อย", en_m: "hundred", cat: "ตัวเลข" },
+            { id: 119, he: "אֶלֶף", en: "elef", th_p: "เอ-เลฟ", th: "พัน", en_m: "thousand", cat: "ตัวเลข" },
+            { id: 120, he: "אֶפֶס", en: "efes", th_p: "เอ-เฟส", th: "ศูนย์", en_m: "zero", cat: "ตัวเลข" },
+            
+            // สถานที่ (Places) - 20 คำ
+            { id: 121, he: "בַּיִת", en: "bayit", th_p: "บา-ยิต", th: "บ้าน", en_m: "house / home", cat: "สถานที่" },
+            { id: 122, he: "עִיר", en: "ir", th_p: "อีร์", th: "เมือง", en_m: "city", cat: "สถานที่" },
+            { id: 123, he: "רְחוֹב", en: "rechov", th_p: "เร-โคฟ", th: "ถนน", en_m: "street", cat: "สถานที่" },
+            { id: 124, he: "חֲנוּת", en: "chanut", th_p: "คา-นูต", th: "ร้าน", en_m: "store / shop", cat: "สถานที่" },
+            { id: 125, he: "מִסְעָדָה", en: "mis'ada", th_p: "มิส-อา-ดา", th: "ร้านอาหาร", en_m: "restaurant", cat: "สถานที่" },
+            { id: 126, he: "בֵּית סֵפֶר", en: "beit sefer", th_p: "เบต เซ-เฟร์", th: "โรงเรียน", en_m: "school", cat: "สถานที่" },
+            { id: 127, he: "אוּנִיבֶרְסִיטָה", en: "universita", th_p: "อู-นี-แวร์-ซี-ตา", th: "มหาวิทยาลัย", en_m: "university", cat: "สถานที่" },
+            { id: 128, he: "בֵּית חוֹלִים", en: "beit cholim", th_p: "เบต โค-ลิม", th: "โรงพยาบาล", en_m: "hospital", cat: "สถานที่" },
+            { id: 129, he: "שׁוּק", en: "shuk", th_p: "ชูก", th: "ตลาด", en_m: "market", cat: "สถานที่" },
+            { id: 130, he: "יָם", en: "yam", th_p: "ยาม", th: "ทะเล", en_m: "sea", cat: "สถานที่" },
+            { id: 131, he: "חוֹף", en: "chof", th_p: "โคฟ", th: "ชายหาด", en_m: "beach", cat: "สถานที่" },
+            { id: 132, he: "הַר", en: "har", th_p: "ฮาร์", th: "ภูเขา", en_m: "mountain", cat: "สถานที่" },
+            { id: 133, he: "גַּן", en: "gan", th_p: "กาน", th: "สวน", en_m: "garden / park", cat: "สถานที่" },
+            { id: 134, he: "בַּנְק", en: "bank", th_p: "บังก์", th: "ธนาคาร", en_m: "bank", cat: "สถานที่" },
+            { id: 135, he: "מָלוֹן", en: "malon", th_p: "มา-โลน", th: "โรงแรม", en_m: "hotel", cat: "สถานที่" },
+            { id: 136, he: "שָׂדֶה", en: "sade", th_p: "ซา-เด", th: "ทุ่งนา / สนาม", en_m: "field", cat: "สถานที่" },
+            { id: 137, he: "תַּחֲנָה", en: "tachana", th_p: "ตา-คา-นา", th: "สถานี", en_m: "station", cat: "สถานที่" },
+            { id: 138, he: "נְמַל תְּעוּפָה", en: "nemal te'ufa", th_p: "เน-มัล เตอู-ฟา", th: "สนามบิน", en_m: "airport", cat: "สถานที่" },
+            { id: 139, he: "מוּזֵאוֹן", en: "muze'on", th_p: "มู-เซ-ออน", th: "พิพิธภัณฑ์", en_m: "museum", cat: "สถานที่" },
+            { id: 140, he: "סִפְרִיָּה", en: "sifriya", th_p: "ซิฟ-รี-ยา", th: "ห้องสมุด", en_m: "library", cat: "สถานที่" },
+            
+            // คำถาม (Question Words) - 10 คำ
+            { id: 141, he: "מָה", en: "ma", th_p: "มา", th: "อะไร", en_m: "what", cat: "คำถาม" },
+            { id: 142, he: "מִי", en: "mi", th_p: "มี", th: "ใคร", en_m: "who", cat: "คำถาม" },
+            { id: 143, he: "אֵיפֹה", en: "eifo", th_p: "เอ-โฟ", th: "ที่ไหน", en_m: "where", cat: "คำถาม" },
+            { id: 144, he: "מָתַי", en: "matay", th_p: "มา-ไต", th: "เมื่อไหร่", en_m: "when", cat: "คำถาม" },
+            { id: 145, he: "לָמָּה", en: "lama", th_p: "ลา-มา", th: "ทำไม", en_m: "why", cat: "คำถาม" },
+            { id: 146, he: "אֵיךְ", en: "eich", th_p: "เอค", th: "อย่างไร", en_m: "how", cat: "คำถาม" },
+            { id: 147, he: "כַּמָּה", en: "kama", th_p: "กา-มา", th: "เท่าไหร่ / กี่", en_m: "how much / how many", cat: "คำถาม" },
+            { id: 148, he: "אֵיזֶה", en: "eize", th_p: "เอ-เซ", th: "อันไหน (ชาย)", en_m: "which (m)", cat: "คำถาม" },
+            { id: 149, he: "אֵיזוֹ", en: "eizo", th_p: "เอ-โซ", th: "อันไหน (หญิง)", en_m: "which (f)", cat: "คำถาม" },
+            { id: 150, he: "הַאִם", en: "ha'im", th_p: "ฮา-อิม", th: "หรือไม่ (คำนำหน้าคำถาม)", en_m: "question particle (yes/no)", cat: "คำถาม" },
+            
+            // สรรพนาม (Pronouns) - 15 คำ
+            { id: 151, he: "אֲנִי", en: "ani", th_p: "อา-นี", th: "ฉัน", en_m: "I / me", cat: "สรรพนาม" },
+            { id: 152, he: "אַתָּה", en: "ata", th_p: "อา-ตา", th: "คุณ (พูดกับผู้ชาย)", en_m: "you (m. singular)", cat: "สรรพนาม" },
+            { id: 153, he: "אַתְּ", en: "at", th_p: "อัต", th: "คุณ (พูดกับผู้หญิง)", en_m: "you (f. singular)", cat: "สรรพนาม" },
+            { id: 154, he: "הוּא", en: "hu", th_p: "ฮู", th: "เขา (ชาย)", en_m: "he / him", cat: "สรรพนาม" },
+            { id: 155, he: "הִיא", en: "hi", th_p: "ฮี", th: "เธอ (หญิง)", en_m: "she / her", cat: "สรรพนาม" },
+            { id: 156, he: "אֲנַחְנוּ", en: "anachnu", th_p: "อา-นัค-นู", th: "พวกเรา", en_m: "we / us", cat: "สรรพนาม" },
+            { id: 157, he: "אַתֶּם", en: "atem", th_p: "อา-เตม", th: "พวกคุณ (ผู้ชาย/ผสม)", en_m: "you (m. plural)", cat: "สรรพนาม" },
+            { id: 158, he: "אַתֶּן", en: "aten", th_p: "อา-เตน", th: "พวกคุณ (ผู้หญิง)", en_m: "you (f. plural)", cat: "สรรพนาม" },
+            { id: 159, he: "הֵם", en: "hem", th_p: "เฮม", th: "พวกเขา (ชาย/ผสม)", en_m: "they (m.)", cat: "สรรพนาม" },
+            { id: 160, he: "הֵן", en: "hen", th_p: "เฮน", th: "พวกเธอ (หญิง)", en_m: "they (f.)", cat: "สรรพนาม" },
+            { id: 161, he: "זֶה", en: "ze", th_p: "เซ", th: "นี่ / สิ่งนี้ (ชาย)", en_m: "this (m.)", cat: "สรรพนาม" },
+            { id: 162, he: "זוֹ", en: "zo", th_p: "โซ", th: "นี่ / สิ่งนี้ (หญิง)", en_m: "this (f.)", cat: "สรรพนาม" },
+            { id: 163, he: "זֹאת", en: "zot", th_p: "โซต", th: "นี่ / สิ่งนี้ (หญิง)", en_m: "this (f.) alternate", cat: "สรรพนาม" },
+            { id: 164, he: "אֵלֶּה", en: "ele", th_p: "เอ-เล", th: "เหล่านี้", en_m: "these", cat: "สรรพนาม" },
+            { id: 165, he: "שֶׁלִּי", en: "sheli", th_p: "เช-ลี", th: "ของฉัน", en_m: "my / mine", cat: "สรรพนาม" },
+            
+            // สี (Colors) - 10 คำ
+            { id: 166, he: "אָדוֹם", en: "adom", th_p: "อา-โดม", th: "สีแดง", en_m: "red", cat: "สี" },
+            { id: 167, he: "כָּחוֹל", en: "kachol", th_p: "กา-โคล", th: "สีน้ำเงิน", en_m: "blue", cat: "สี" },
+            { id: 168, he: "יָרוֹק", en: "yarok", th_p: "ยา-โรก", th: "สีเขียว", en_m: "green", cat: "สี" },
+            { id: 169, he: "צָהוֹב", en: "tsahov", th_p: "ซา-โฮฟ", th: "สีเหลือง", en_m: "yellow", cat: "สี" },
+            { id: 170, he: "לָבָן", en: "lavan", th_p: "ลา-วาน", th: "สีขาว", en_m: "white", cat: "สี" },
+            { id: 171, he: "שָׁחוֹר", en: "shachor", th_p: "ชา-โคร์", th: "สีดำ", en_m: "black", cat: "สี" },
+            { id: 172, he: "כָּתוֹם", en: "katom", th_p: "กา-โตม", th: "สีส้ม", en_m: "orange", cat: "สี" },
+            { id: 173, he: "סָגוֹל", en: "sagol", th_p: "ซา-โกล", th: "สีม่วง", en_m: "purple", cat: "สี" },
+            { id: 174, he: "וָרוֹד", en: "varod", th_p: "วา-โรด", th: "สีชมพู", en_m: "pink", cat: "สี" },
+            { id: 175, he: "חוּם", en: "chum", th_p: "คุม", th: "สีน้ำตาล", en_m: "brown", cat: "สี" },
+            
+            // คำคุณศัพท์ (Adjectives) - 15 คำ
+            { id: 176, he: "גָּדוֹל", en: "gadol", th_p: "กา-โดล", th: "ใหญ่", en_m: "big", cat: "คำคุณศัพท์" },
+            { id: 177, he: "קָטָן", en: "katan", th_p: "กา-ตัน", th: "เล็ก", en_m: "small", cat: "คำคุณศัพท์" },
+            { id: 178, he: "חָדָשׁ", en: "chadash", th_p: "คา-ดาช", th: "ใหม่", en_m: "new", cat: "คำคุณศัพท์" },
+            { id: 179, he: "יָשָׁן", en: "yashan", th_p: "ยา-ชาน", th: "เก่า", en_m: "old", cat: "คำคุณศัพท์" },
+            { id: 180, he: "חַם", en: "cham", th_p: "คาม", th: "ร้อน", en_m: "hot", cat: "คำคุณศัพท์" },
+            { id: 181, he: "קַר", en: "kar", th_p: "การ์", th: "เย็น / หนาว", en_m: "cold", cat: "คำคุณศัพท์" },
+            { id: 182, he: "מָהִיר", en: "mahir", th_p: "มา-ฮีร์", th: "เร็ว", en_m: "fast", cat: "คำคุณศัพท์" },
+            { id: 183, he: "אִטִּי", en: "iti", th_p: "อี-ตี", th: "ช้า", en_m: "slow", cat: "คำคุณศัพท์" },
+            { id: 184, he: "קָשֶׁה", en: "kashe", th_p: "กา-เช", th: "ยาก / แข็ง", en_m: "hard / difficult", cat: "คำคุณศัพท์" },
+            { id: 185, he: "קַל", en: "kal", th_p: "กัล", th: "ง่าย / เบา", en_m: "easy / light", cat: "คำคุณศัพท์" },
+            { id: 186, he: "יָקָר", en: "yakar", th_p: "ยา-การ์", th: "แพง / มีค่า", en_m: "expensive / dear", cat: "คำคุณศัพท์" },
+            { id: 187, he: "זוֹל", en: "zol", th_p: "โซล", th: "ถูก", en_m: "cheap", cat: "คำคุณศัพท์" },
+            { id: 188, he: "חָזָק", en: "chazak", th_p: "คา-ซัก", th: "แข็งแรง", en_m: "strong", cat: "คำคุณศัพท์" },
+            { id: 189, he: "חָלָשׁ", en: "chalash", th_p: "คา-ลาช", th: "อ่อนแอ", en_m: "weak", cat: "คำคุณศัพท์" },
+            { id: 190, he: "שָׂמֵחַ", en: "same'ach", th_p: "ซา-เม-อัค", th: "มีความสุข", en_m: "happy", cat: "คำคุณศัพท์" },
+            
+            // คำบุพบทและอื่นๆ (Prepositions & Others) - 10 คำ
+            { id: 191, he: "בְּ", en: "be", th_p: "เบ", th: "ใน / ที่", en_m: "in / at", cat: "คำบุพบท" },
+            { id: 192, he: "לְ", en: "le", th_p: "เล", th: "ไปยัง / สำหรับ", en_m: "to / for", cat: "คำบุพบท" },
+            { id: 193, he: "מִ", en: "mi", th_p: "มิ", th: "จาก", en_m: "from", cat: "คำบุพบท" },
+            { id: 194, he: "עַל", en: "al", th_p: "อัล", th: "บน / เกี่ยวกับ", en_m: "on / about", cat: "คำบุพบท" },
+            { id: 195, he: "עִם", en: "im", th_p: "อิม", th: "กับ", en_m: "with", cat: "คำบุพบท" },
+            { id: 196, he: "בְּלִי", en: "bli", th_p: "บลี", th: "โดยไม่มี", en_m: "without", cat: "คำบุพบท" },
+            { id: 197, he: "לִפְנֵי", en: "lifnei", th_p: "ลิฟ-เน", th: "ก่อน / ข้างหน้า", en_m: "before / in front of", cat: "คำบุพบท" },
+            { id: 198, he: "אַחֲרֵי", en: "acharei", th_p: "อา-คา-เร", th: "หลังจาก / ข้างหลัง", en_m: "after / behind", cat: "คำบุพบท" },
+            { id: 199, he: "בֵּין", en: "bein", th_p: "เบน", th: "ระหว่าง", en_m: "between", cat: "คำบุพบท" },
+            { id: 200, he: "אֶצְל", en: "etzel", th_p: "เอ-ทเซล", th: "ที่บ้านของ / ใกล้", en_m: "at (someone's place) / near", cat: "คำบุพบท" }
+        ];
+
+        // ==========================================
+        // STATE
+        // ==========================================
+        let state = {
+            currentIndex: 0,
+            isFlipped: false,
+            shuffledIndices: null,
+            isShuffleMode: false
+        };
+
+        let quizState = { type: '', questions: [], currentQuestion: 0, score: 0 };
+
+        // ==========================================
+        // STORAGE
+        // ==========================================
+        const Storage = {
+            get(key, def = null) {
+                try { return JSON.parse(localStorage.getItem(key)) ?? def; }
+                catch { return def; }
+            },
+            set(key, val) {
+                try { localStorage.setItem(key, JSON.stringify(val)); }
+                catch {}
+            }
+        };
+
+        // ==========================================
+        // SRS
+        // ==========================================
+        const SRS = {
+            getData() { return Storage.get('srsData', {}); },
+            saveData(d) { Storage.set('srsData', d); },
+            update(id, rating) {
+                const data = this.getData();
+                const w = data[id] || { interval: 1, ease: 2.5, repetitions: 0 };
+                let { interval, ease, repetitions } = w;
+                
+                if (rating >= 3) {
+                    repetitions++;
+                    interval = repetitions === 1 ? 1 : repetitions === 2 ? 6 : Math.round(interval * ease);
+                } else {
+                    repetitions = 0;
+                    interval = 1;
+                }
+                ease = Math.max(1.3, ease + (0.1 - (5 - rating) * (0.08 + (5 - rating) * 0.02)));
+                interval = Math.min(180, interval);
+                
+                data[id] = { interval, ease, repetitions, due: Date.now() + interval * 86400000 };
+                this.saveData(data);
+            },
+            getLearned() { return Object.values(this.getData()).filter(d => d.repetitions > 0).length; },
+            reset() { this.saveData({}); }
+        };
+
+        // ==========================================
+        // STATS
+        // ==========================================
+        const Stats = {
+            inc(k) { Storage.set(k, Storage.get(k, 0) + 1); },
+            get(k, d = 0) { return Storage.get(k, d); },
+            set(k, v) { Storage.set(k, v); }
+        };
+
+        // ==========================================
+        // FLASHCARD
+        // ==========================================
+        function getWord() {
+            return state.isShuffleMode && state.shuffledIndices
+                ? allWords[state.shuffledIndices[state.currentIndex]]
+                : allWords[state.currentIndex];
+        }
+
+        function updateCard() {
+            const w = getWord();
+            document.getElementById('hebrewWord').textContent = w.he;
+            document.getElementById('transliteration').textContent = w.en;
+            document.getElementById('thaiPronunciation').textContent = w.th_p;
+            document.getElementById('thaiMeaning').textContent = w.th;
+            document.getElementById('englishMeaning').textContent = w.en_m;
+            document.getElementById('categoryBadge').textContent = w.cat;
+            document.getElementById('currentNum').textContent = state.currentIndex + 1;
+            document.getElementById('totalNum').textContent = allWords.length;
+            document.getElementById('progressFill').style.width = `${((state.currentIndex + 1) / allWords.length) * 100}%`;
+            
+            if (state.isFlipped) {
+                document.getElementById('flashcardElement').classList.remove('flipped');
+                state.isFlipped = false;
+            }
+        }
+
+        function flip() {
+            document.getElementById('flashcardElement').classList.toggle('flipped');
+            state.isFlipped = !state.isFlipped;
+        }
+
+        function next() {
+            state.currentIndex = (state.currentIndex + 1) % allWords.length;
+            updateCard();
+            Stats.inc('cardsViewed');
+        }
+
+        function prev() {
+            state.currentIndex = (state.currentIndex - 1 + allWords.length) % allWords.length;
+            updateCard();
+        }
+
+        function shuffle() {
+            const idx = [...Array(allWords.length).keys()];
+            for (let i = idx.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [idx[i], idx[j]] = [idx[j], idx[i]];
+            }
+            state.shuffledIndices = idx;
+            state.isShuffleMode = true;
+            state.currentIndex = 0;
+            updateCard();
+        }
+
+        // ==========================================
+        // QUIZ
+        // ==========================================
+        function startQuiz(type) {
+            quizState.type = type;
+            const shuffled = [...allWords].sort(() => Math.random() - 0.5);
+            quizState.questions = shuffled.slice(0, 10).map(word => {
+                const others = allWords.filter(w => w.id !== word.id).sort(() => Math.random() - 0.5).slice(0, 3);
+                return { word, options: [word, ...others].sort(() => Math.random() - 0.5) };
+            });
+            quizState.currentQuestion = 0;
+            quizState.score = 0;
+            
+            document.getElementById('quizStart').style.display = 'none';
+            document.getElementById('quizGame').style.display = 'block';
+            document.getElementById('quizResults').style.display = 'none';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = quizState.questions[quizState.currentQuestion];
+            const num = quizState.currentQuestion + 1;
+            
+            document.getElementById('quizProgressText').textContent = `ข้อ ${num} / 10`;
+            document.getElementById('quizScore').textContent = `คะแนน: ${quizState.score}`;
+            document.getElementById('quizProgressFill').style.width = `${num * 10}%`;
+            
+            const content = document.getElementById('quizQuestionContent');
+            if (quizState.type === 'reading') {
+                content.innerHTML = `
+                    <div style="font-size: 2.5rem; margin-bottom: 0.875rem;">📖</div>
+                    <div class="transliteration" style="font-size: 1.8rem; margin-bottom: 0.5rem;">${q.word.en}</div>
+                    <div class="thai-pronunciation" style="font-size: 1.3rem;">${q.word.th_p}</div>
+                    <p style="color: var(--text-secondary); margin-top: 1rem;">คำนี้แปลว่าอะไร?</p>
+                `;
+            } else {
+                content.innerHTML = `
+                    <div class="hebrew-word" style="font-size: 3rem; margin-bottom: 0.875rem;">${q.word.he}</div>
+                    <p style="color: var(--text-secondary);">คำนี้แปลว่าอะไร?</p>
+                `;
+            }
+            
+            document.getElementById('quizOptions').innerHTML = q.options.map((opt, i) =>
+                `<button class="quiz-option" data-index="${i}">${opt.th}</button>`
+            ).join('');
+            
+            document.querySelectorAll('.quiz-option').forEach(btn => {
+                btn.onclick = () => checkAnswer(parseInt(btn.dataset.index));
+            });
+        }
+
+        function checkAnswer(idx) {
+            const q = quizState.questions[quizState.currentQuestion];
+            const options = document.querySelectorAll('.quiz-option');
+            const correct = q.options.findIndex(o => o.id === q.word.id);
+            
+            options.forEach(b => b.disabled = true);
+            if (idx === correct) {
+                options[idx].classList.add('correct');
+                quizState.score++;
+            } else {
+                options[idx].classList.add('wrong');
+                options[correct].classList.add('correct');
+            }
+            
+            setTimeout(() => {
+                quizState.currentQuestion++;
+                if (quizState.currentQuestion < 10) showQuestion();
+                else showResults();
+            }, 1000);
+        }
+
+        function showResults() {
+            document.getElementById('quizGame').style.display = 'none';
+            document.getElementById('quizResults').style.display = 'block';
+            document.getElementById('finalScore').textContent = `${quizState.score}/10`;
+            
+            const pct = quizState.score * 10;
+            document.getElementById('quizFeedback').textContent =
+                pct >= 90 ? '🎉 ยอดเยี่ยมมาก!' :
+                pct >= 70 ? '👍 ดีมาก!' :
+                pct >= 50 ? '😊 พอใช้ได้' : '💪 ลองใหม่อีกครั้ง!';
+            
+            Stats.inc('quizzesTaken');
+            Stats.set('totalScore', Stats.get('totalScore', 0) + quizState.score);
+            if (quizState.score > Stats.get('highScore', 0)) Stats.set('highScore', quizState.score);
+        }
+
+        // ==========================================
+        // VOCABULARY
+        // ==========================================
+        function renderVocab(words = allWords) {
+            const list = document.getElementById('vocabList');
+            const empty = document.getElementById('vocabEmpty');
+            
+            if (!words.length) {
+                list.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            
+            empty.style.display = 'none';
+            document.getElementById('vocabCount').textContent = `พบ ${words.length} คำ`;
+            list.innerHTML = words.map(w => `
+                <div class="vocab-item">
+                    <div class="vocab-hebrew">${w.he}</div>
+                    <div class="vocab-details">
+                        <div class="vocab-transliteration">${w.en} (${w.th_p})</div>
+                        <div class="vocab-meaning">${w.th}</div>
+                        <div class="vocab-english">${w.en_m}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterVocab() {
+            const search = document.getElementById('vocabSearch').value.toLowerCase();
+            const cat = document.getElementById('categoryFilter').value;
+            let filtered = allWords;
+            if (cat) filtered = filtered.filter(w => w.cat === cat);
+            if (search) filtered = filtered.filter(w =>
+                w.he.includes(search) || w.en.toLowerCase().includes(search) ||
+                w.th.includes(search) || w.en_m.toLowerCase().includes(search)
+            );
+            renderVocab(filtered);
+        }
+
+        // ==========================================
+        // STATS
+        // ==========================================
+        function renderStats() {
+            const learned = SRS.getLearned();
+            const pct = Math.round((learned / allWords.length) * 100);
+            
+            document.getElementById('statsGrid').innerHTML = [
+                { icon: '📚', value: allWords.length, label: 'คำศัพท์ทั้งหมด' },
+                { icon: '✅', value: `${learned} (${pct}%)`, label: 'คำที่เรียนแล้ว' },
+                { icon: '🎯', value: Stats.get('quizzesTaken'), label: 'ทดสอบที่ทำ' },
+                { icon: '🏆', value: `${Stats.get('highScore')}/10`, label: 'คะแนนสูงสุด' },
+                { icon: '⭐', value: Stats.get('totalScore'), label: 'คะแนนรวม' },
+                { icon: '👁️', value: Stats.get('cardsViewed'), label: 'การ์ดที่ดู' }
+            ].map(s => `
+                <div class="stat-card">
+                    <div class="stat-icon">${s.icon}</div>
+                    <div class="stat-value">${s.value}</div>
+                    <div class="stat-label">${s.label}</div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // VIEW
+        // ==========================================
+        function switchView(id) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelector(`[data-view="${id}"]`).classList.add('active');
+            
+            if (id === 'vocab') renderVocab();
+            else if (id === 'stats') renderStats();
+            else if (id === 'flashcard') updateCard();
+        }
+
+        // ==========================================
+        // THEME
+        // ==========================================
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            const dark = document.body.classList.contains('dark');
+            Storage.set('darkMode', dark);
+            document.getElementById('themeToggle').textContent = dark ? '☀️' : '🌙';
+        }
+
+        // ==========================================
+        // INIT
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            document.querySelectorAll('nav button').forEach(b => {
+                b.onclick = () => switchView(b.dataset.view);
+            });
+            
+            document.getElementById('flashcardElement').onclick = flip;
+            document.getElementById('nextCard').onclick = next;
+            document.getElementById('prevCard').onclick = prev;
+            document.getElementById('shuffleCards').onclick = shuffle;
+            
+            document.querySelectorAll('.srs-btn').forEach(btn => {
+                btn.onclick = () => {
+                    SRS.update(getWord().id, parseInt(btn.dataset.rating));
+                    next();
+                };
+            });
+            
+            document.getElementById('startMeaningQuiz').onclick = () => startQuiz('meaning');
+            document.getElementById('startReadingQuiz').onclick = () => startQuiz('reading');
+            document.getElementById('retryQuiz').onclick = () => startQuiz(quizState.type);
+            document.getElementById('backToQuizMenu').onclick = () => {
+                document.getElementById('quizStart').style.display = 'block';
+                document.getElementById('quizGame').style.display = 'none';
+                document.getElementById('quizResults').style.display = 'none';
+            };
+            
+            document.getElementById('vocabSearch').oninput = filterVocab;
+            document.getElementById('categoryFilter').onchange = filterVocab;
+            document.getElementById('categoryFilter').innerHTML =
+                '<option value="">ทุกหมวดหมู่</option>' +
+                [...new Set(allWords.map(w => w.cat))].map(c => `<option value="${c}">${c}</option>`).join('');
+            
+            document.getElementById('resetAll').onclick = () => {
+                if (confirm('รีเซ็ตความคืบหน้าทั้งหมด?')) {
+                    SRS.reset();
+                    ['quizzesTaken', 'totalScore', 'highScore', 'cardsViewed'].forEach(k => Storage.set(k, 0));
+                    renderStats();
+                    alert('รีเซ็ตเรียบร้อยแล้ว');
+                }
+            };
+            
+            document.getElementById('themeToggle').onclick = toggleTheme;
+            
+            if (Storage.get('darkMode')) {
+                document.body.classList.add('dark');
+                document.getElementById('themeToggle').textContent = '☀️';
+            }
+            
+            updateCard();
+            
+            document.onkeydown = (e) => {
+                if (document.querySelector('#flashcard.active')) {
+                    if (e.key === ' ') { e.preventDefault(); flip(); }
+                    else if (e.key === 'ArrowRight') next();
+                    else if (e.key === 'ArrowLeft') prev();
+                    else if (e.key >= '1' && e.key <= '4') {
+                        SRS.update(getWord().id, parseInt(e.key));
+                        next();
+                    }
+                }
+            };
+        });
+    </script>
+</body>
+</html>
